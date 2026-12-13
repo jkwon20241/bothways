@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cream{background:var(--paper);color:var(--ink)}
 .red-t{color:var(--red)}
 .half,.objects-head,.scripts,.visit,.room-wrap{position:relative}
-.half>*:not(.blend):not(.cluster),.objects-head>*:not(.blend):not(.cluster),.scripts>*:not(.blend):not(.cluster),.visit>*:not(.blend){position:relative;z-index:2}
+.half>*:not(.blend):not(.zbg),.objects-head>*:not(.blend):not(.zbg),.scripts>*:not(.blend):not(.zbg),.visit>*:not(.blend){position:relative;z-index:2}
 
 /* soft colour change between blocks: a smooth eased gradient straddling the edge */
 .blend{display:none;position:absolute;top:calc(var(--blend)/-2);height:var(--blend);z-index:1;pointer-events:none;left:0;width:100%}
@@ -96,12 +96,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro .h{margin-bottom:clamp(16px,1.67vw,24px)}
 .intro .small{margin-bottom:clamp(20px,1.67vw,24px)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.kernels.hero-pour{position:absolute;left:4.44%;top:-4%;width:91.1%;z-index:1;pointer-events:none}
 
 /* kernel artworks made of single grains */
 .kernels{position:relative;aspect-ratio:var(--ar,1.745)}
 .kernels i{position:absolute;display:block;background-repeat:no-repeat;will-change:transform,opacity}
-.hero-pour i,.wave i,.arrow-art i{opacity:.12}
+.wave i,.arrow-art i{opacity:.12}
 .js .kernels i{opacity:0}
 .js .kernels.in i{opacity:.12;transform:none!important;transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s)}
 
@@ -226,7 +225,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero .half{min-height:0;padding-top:56px;padding-bottom:40px}
   .hero-l{padding-top:40px!important;min-height:300px!important}
   .hero-r{padding-top:72px!important}
-  .kernels.hero-pour{left:-6%;width:112%;top:120px}
   .intro .btn{min-width:0}
   .actions{flex-direction:column;align-items:flex-start}
   .about .half{padding-top:56px;padding-bottom:56px}
@@ -275,3 +273,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .js .kernels i{opacity:.12}
   .js .cluster{opacity:.12}
 }
+
+/* Faded kernel layers rebuilt from the zine pages (12% opacity is baked into the images) */
+.zbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none;z-index:0;transition:opacity 1.6s var(--ease)}
+.zbg.flip{transform:scaleX(-1)}
+.js .zbg:not(.in){opacity:0}
+.half>*:not(.blend):not(.zbg),.scripts>*:not(.blend):not(.zbg),.visit>*:not(.blend):not(.zbg){position:relative;z-index:2}
+
+/* The zine's cover band: cream and red grains straddling the red/cream seam */
+.band{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1/.42;transform:translateY(-50%);pointer-events:none;z-index:1}
+.band .g{position:absolute;display:block;will-change:transform,opacity}
+.band .g img{display:block;width:100%;height:100%;transform:rotate(var(--a)) scaleY(var(--f))}
+.js .band .g{opacity:0}
+.js .band.in .g{opacity:1;transform:none!important;transition:opacity var(--d,1.2s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s)}
+@media (min-width:768px){
+  .hero .band{left:50%;top:50%;width:var(--len,100vh);transform:translate(-50%,-50%) rotate(-90deg)}
+}
+@media (max-width:767px){
+
+  .hero .band{top:var(--seam,50%)}
+}
+@media (prefers-reduced-motion:reduce){.js .band .g,.js .zbg{opacity:1!important;transform:none!important;transition:none!important}}
+@media (min-width:768px){.hero-r .intro{margin-left:clamp(0px,11vw,170px)}.hero-l .lockup{margin-right:clamp(0px,9vw,140px)}}
+.hero{overflow:clip}
+@media (max-width:767px){.hero .hero-l{padding-bottom:88px}.hero .hero-r{padding-top:100px}}
