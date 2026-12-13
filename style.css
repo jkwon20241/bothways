@@ -294,7 +294,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero .band{top:var(--seam,50%)}
 }
 @media (prefers-reduced-motion:reduce){.js .band .g,.js .zbg{opacity:1!important;transform:none!important;transition:none!important}}
-@media (min-width:768px){.hero-r .intro{margin-left:clamp(0px,11vw,170px)}.hero-l .lockup{margin-right:clamp(0px,9vw,140px)}}
 .hero{overflow:clip}
-@media (max-width:767px){.hero .hero-l{padding-bottom:88px}.hero .hero-r{padding-top:100px}}
-@media (min-width:768px){.hero .band{--gs:.62}}
+
+/* Cover: one faded kernel cluster in each half, cream on red and red on cream */
+.zbg.hc{inset:auto;height:auto;object-fit:initial;opacity:.12;max-width:none}
+.js .zbg.hc:not(.in){opacity:0}
+.zbg.hc{left:var(--cx);top:var(--cy);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r))}
+.hc-red{--cx:50%;--cy:40%;--w:76%;--r:-90deg}
+.hc-cream{--cx:52%;--cy:40%;--w:80%;--r:-80deg}
+@media (max-width:767px){
+  .hc-red{--cx:55%;--cy:45%;--w:80%}
+  .hc-cream{--cx:58%;--cy:24%;--w:62%}
+}
