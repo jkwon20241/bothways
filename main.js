@@ -24,7 +24,13 @@
       el.style.backgroundPosition = (k.aw === w ? 0 : ax / (k.aw - w) * 100) + '% ' + (k.ah === h ? 0 : ay / (k.ah - h) * 100) + '%';
       if (!reduce) {
         var cx = (x + w / 2) / k.w, cy = (y + h / 2) / k.h, delay, dur, t;
-        if (motion === 'pour') {
+        if (motion === 'scatter') {
+          // grains settle into the cluster one by one, from the middle outwards
+          var dx = cx - 0.5, dy = cy - 0.5, dd = Math.sqrt(dx * dx + dy * dy);
+          delay = dd * 2.2 + rand(0, 0.5);
+          dur = rand(1.2, 1.9);
+          t = 'translate(' + (dx * rand(60, 120)).toFixed(1) + 'px,' + (dy * rand(60, 120)).toFixed(1) + 'px) rotate(' + rand(-30, 30).toFixed(1) + 'deg) scale(.6)';
+        } else if (motion === 'pour') {
           // grains pour in from above, sweeping left to right like a stream of rice
           delay = cx * 1.3 + cy * 0.35 + rand(0, 0.35);
           dur = rand(1.4, 2.2);
@@ -85,6 +91,47 @@
     };
     size(); window.addEventListener('resize', size);
   }
+
+  // Cover grains drift away from the cursor (or a finger) and settle back.
+  if (!reduce) document.querySelectorAll('.kernels.cover').forEach(function (box) {
+    var hero = box.closest('.hero');
+    var grains = Array.prototype.slice.call(box.children);
+    var centers = null, ready = false;
+    setTimeout(function () { ready = true; }, 3800);
+    var ang = (parseFloat(getComputedStyle(box).getPropertyValue('--r')) || 0) * Math.PI / 180;
+    function measure() {
+      centers = grains.map(function (g) {
+        var r = g.getBoundingClientRect();
+        return [r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY];
+      });
+    }
+    window.addEventListener('resize', function () { centers = null; ang = (parseFloat(getComputedStyle(box).getPropertyValue('--r')) || 0) * Math.PI / 180; });
+    var frame = 0;
+    function push(px, py, strong) {
+      if (!ready || !box.classList.contains('in')) return;
+      if (!centers) measure();
+      var R = (window.innerWidth < 768 ? 110 : 170) * (strong ? 1.7 : 1);
+      var c = Math.cos(-ang), s = Math.sin(-ang);
+      grains.forEach(function (g, i) {
+        var dx = centers[i][0] - px, dy = centers[i][1] - py, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d < R) {
+          var f = Math.pow(1 - d / R, 1.6) * (strong ? 110 : 60);
+          var vx = dx / d * f, vy = dy / d * f;
+          g.style.translate = (vx * c - vy * s).toFixed(1) + 'px ' + (vx * s + vy * c).toFixed(1) + 'px';
+          g.style.rotate = ((i % 2 ? 1 : -1) * f * 0.5).toFixed(1) + 'deg';
+        } else if (g.style.translate) {
+          g.style.translate = ''; g.style.rotate = '';
+        }
+      });
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var x = e.pageX, y = e.pageY;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () { push(x, y, false); });
+    });
+    hero.addEventListener('pointerdown', function (e) { push(e.pageX, e.pageY, true); });
+    hero.addEventListener('pointerleave', function () { grains.forEach(function (g) { g.style.translate = ''; g.style.rotate = ''; }); });
+  });
 
   // Reveal text, images, badges, clusters and kernel artworks as they scroll into view.
   var targets = document.querySelectorAll('.reveal, .zbg, .kernels, .band');

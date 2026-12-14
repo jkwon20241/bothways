@@ -297,12 +297,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero{overflow:clip}
 
 /* Cover: one faded kernel cluster in each half, cream on red and red on cream */
-.zbg.hc{inset:auto;height:auto;object-fit:initial;opacity:.12;max-width:none}
-.js .zbg.hc:not(.in){opacity:0}
-.zbg.hc{left:var(--cx);top:var(--cy);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r))}
+.hero .half>.kernels.hc{position:absolute;z-index:0;left:var(--cx);top:var(--cy);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r))}
 .hc-red{--cx:50%;--cy:40%;--w:76%;--r:-90deg}
 .hc-cream{--cx:52%;--cy:40%;--w:80%;--r:-80deg}
 @media (max-width:767px){
   .hc-red{--cx:55%;--cy:45%;--w:80%}
   .hc-cream{--cx:58%;--cy:24%;--w:62%}
 }
+.cover i{opacity:.12}
+.js .kernels.cover.in i{transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s),translate .9s cubic-bezier(.22,.61,.36,1),rotate .9s cubic-bezier(.22,.61,.36,1)}
+.hero{cursor:default}
