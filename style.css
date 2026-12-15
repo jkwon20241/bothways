@@ -40,8 +40,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .half,.objects-head,.scripts,.visit,.room-wrap{position:relative}
 .half>*:not(.blend):not(.zbg),.objects-head>*:not(.blend):not(.zbg),.scripts>*:not(.blend):not(.zbg),.visit>*:not(.blend){position:relative;z-index:2}
 
-/* soft colour change between blocks: solid gradient from the colour above into this block, evenly spaced in OKLab and eased at both ends */
-.blend{display:none;position:absolute;top:0;height:var(--blend);z-index:1;pointer-events:none;left:0;width:100%}
+/* soft colour change between blocks: centred on the edge, evenly spaced in OKLab and eased at both ends */
+.blend{display:none;position:absolute;top:calc(var(--blend)/-2);height:var(--blend);z-index:1;pointer-events:none;left:0;width:100%}
 .blend.from-red{background:linear-gradient(to bottom,#e0372c 0.0%,#e0382d 8.3%,#e24134 16.7%,#e55141 25.0%,#ea6755 33.3%,#ef816d 41.7%,#f49c88 50.0%,#f7b6a3 58.3%,#f8cdbb 66.7%,#f8dfce 75.0%,#f7eadb 83.3%,#f7efe0 91.7%,#f7f0e1 100.0%)}
 .blend.from-cream{background:linear-gradient(to bottom,#f7f0e1 0.0%,#f7efe0 8.3%,#f7eadb 16.7%,#f8dfce 25.0%,#f8cdbb 33.3%,#f7b6a3 41.7%,#f49c88 50.0%,#ef816d 58.3%,#ea6755 66.7%,#e55141 75.0%,#e24134 83.3%,#e0382d 91.7%,#e0372c 100.0%)}
 /* faded kernels thin out toward block edges, so they never stop on a hard line */
