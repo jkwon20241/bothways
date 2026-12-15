@@ -146,6 +146,98 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
+  // Callout lines: each runs from a spot on the object to its lettered kernel, like the zine.
+  var ANCHORS = {"postcard167": {"a": [0.72, 0.071], "b": [0.668, 0.269], "c": [0.801, 0.905]}, "mayo-packaging": {"a": [0.827, 0.511], "b": [0.623, 0.691], "c": [0.743, 0.847]}, "botan-rice-candy-box": {"a": [0.505, 0.22], "b": [0.612, 0.476], "c": [0.635, 0.706], "d": [0.38, 0.74], "e": [0.657, 0.963]}, "ricekrispies009": {"a": [0.727, 0.354], "b": [0.326, 0.803], "c": [0.757, 0.894]}, "tiger-balm-advertisement": {"a": [0.621, 0.245], "b": [0.645, 0.648], "c": [0.659, 0.831], "d": [0.898, 0.659]}, "kelloggs023": {"a": [0.809, 0.066], "b": [0.5, 0.387]}, "white-rabbit-candy-wrapper": {"a": [0.362, 0.923], "b": [0.617, 0.625], "c": [0.527, 0.807]}, "sugar-packet": {"a": [0.294, 0.618], "b": [0.726, 0.525]}, "bubble-gum-packaging": {"a": [0.429, 0.695], "b": [0.771, 0.266], "c": [0.523, 0.947]}};
+  var SVG = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.look').forEach(function (look) {
+    var img = look.querySelector('figure img');
+    var key = (img.getAttribute('src').split('/').pop() || '').replace(/\.[a-z]+$/, '');
+    var map = ANCHORS[key];
+    var items = Array.prototype.slice.call(look.querySelectorAll('.details li'));
+    if (!map || !items.length) return;
+    look.style.setProperty('--n', items.length);
+    var svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('class', 'co');
+    svg.setAttribute('aria-hidden', 'true');
+    look.appendChild(svg);
+    var parts = items.map(function (li, i) {
+      var p = document.createElementNS(SVG, 'path');
+      p.setAttribute('pathLength', '1');
+      p.style.setProperty('--dl', (0.35 + i * 0.12) + 's');
+      var ring = document.createElementNS(SVG, 'circle'); ring.setAttribute('class', 'ring');
+      var dot = document.createElementNS(SVG, 'circle'); dot.setAttribute('class', 'dot');
+      var hit = document.createElementNS(SVG, 'circle'); hit.setAttribute('class', 'hit'); hit.setAttribute('r', '20');
+      svg.appendChild(p); svg.appendChild(ring); svg.appendChild(dot); svg.appendChild(hit);
+      return { li: li, kb: li.querySelector('.kb'), letter: li.querySelector('.kb').textContent.trim(), p: p, dot: dot, ring: ring, hit: hit };
+    });
+
+    function setOn(letter) {
+      if (letter) look.dataset.on = letter; else delete look.dataset.on;
+      parts.forEach(function (o) {
+        var on = o.letter === letter;
+        [o.li, o.p, o.dot, o.ring].forEach(function (el) { el.classList.toggle('on', on); });
+      });
+    }
+    parts.forEach(function (o) {
+      o.li.addEventListener('mouseenter', function () { setOn(o.letter); });
+      o.li.addEventListener('focus', function () { setOn(o.letter); });
+      o.li.addEventListener('blur', function () { setOn(null); });
+      o.li.addEventListener('click', function () { setOn(look.dataset.on === o.letter ? null : o.letter); });
+      o.hit.addEventListener('mouseenter', function () { setOn(o.letter); });
+      o.hit.addEventListener('click', function () { setOn(look.dataset.on === o.letter ? null : o.letter); });
+    });
+    look.addEventListener('mouseleave', function () { setOn(null); });
+
+    function layout() {
+      if (!img.complete || !img.naturalWidth) return;
+      var ar = img.naturalWidth / img.naturalHeight;
+      var stack = !!look.closest('.scripts-grid') || (ar > 1.45 && look.clientWidth < 700);
+      look.classList.toggle('co-stack', stack);
+      look.classList.toggle('co-side', !stack);
+      if (ar > 1) look.style.setProperty('--fw', '46%'); else look.style.removeProperty('--fw');
+      items.forEach(function (li) { li.style.marginTop = ''; });
+      var L = look.getBoundingClientRect(), I = img.getBoundingClientRect();
+      if (!I.width) return;
+      var pts = parts.map(function (o) {
+        var a = map[o.letter] || [0.5, 0.5];
+        return [I.left - L.left + a[0] * I.width, I.top - L.top + a[1] * I.height];
+      });
+      if (!stack) {
+        // Hang each callout level with its spot on the object, never overlapping the one above.
+        var gap = 14, cursor = null;
+        var boxes = parts.map(function (o) {
+          var r = o.li.getBoundingClientRect(), k = o.kb.getBoundingClientRect();
+          return { top: r.top - L.top, h: r.height, c: k.top + k.height / 2 - r.top };
+        });
+        var olTop = boxes[0].top;
+        parts.forEach(function (o, i) {
+          var b = boxes[i];
+          var want = pts[i][1] - b.c;
+          var floor = cursor === null ? olTop : cursor + gap;
+          var top = Math.max(want, floor);
+          o.li.style.marginTop = (top - (cursor === null ? olTop : cursor)) + 'px';
+          cursor = top + b.h;
+        });
+      }
+      parts.forEach(function (o, i) {
+        var k = o.kb.getBoundingClientRect();
+        var ex, ey;
+        if (stack) { ex = k.left - L.left + k.width / 2; ey = k.top - L.top - 4; }
+        else { ex = k.left - L.left - 6; ey = k.top - L.top + k.height / 2; }
+        var x = pts[i][0], y = pts[i][1];
+        o.p.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + ex.toFixed(1) + ' ' + ey.toFixed(1));
+        [o.dot, o.ring, o.hit].forEach(function (c) { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); });
+      });
+    }
+    var queued = false;
+    function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; layout(); }); }
+    img.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(look);
+    window.addEventListener('resize', queue);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    queue();
+  });
+
   // Filter the object pairs.
   var chips = document.querySelectorAll('.chip');
   var groups = document.querySelectorAll('[data-pair]');

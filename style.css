@@ -311,3 +311,43 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cover i{opacity:.12}
 .js .kernels.cover.in i{transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s),translate .9s cubic-bezier(.22,.61,.36,1),rotate .9s cubic-bezier(.22,.61,.36,1)}
 .hero{cursor:default}
+
+/* callout lines: from a spot on the object to its lettered kernel, as in the zine */
+.look{position:relative;margin-bottom:28px;--co:var(--red)}
+.red .look{--co:var(--paper)}
+.look figure,.obj .look figure{margin:0}
+.look .details{margin:0}
+.look .details li{align-items:flex-start;cursor:default;outline:none;transition:opacity .3s var(--ease)}
+.look .details .kb{margin-top:calc((1lh - clamp(16px,1.39vw,20px))/2)}
+.look.co-side{display:grid;grid-template-columns:fit-content(var(--fw,56%)) minmax(0,1fr);column-gap:clamp(40px,5.6vw,80px);align-items:start}
+.look.co-side .details{display:block}
+.look.co-stack .details{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:16px;margin-top:clamp(28px,3vw,40px)}
+.look.co-stack .details li{flex-direction:column;gap:8px}
+.look.co-stack .details .kb{margin-top:0}
+.look.co-stack figure img{width:100%;max-width:100%;max-height:none}
+.scripts-grid .look figure{height:clamp(200px,22.2vw,320px);display:flex;align-items:flex-start}
+.scripts-grid .look.co-stack figure img{width:auto;max-width:100%;max-height:100%}
+.scripts-grid .look.co-side figure img{max-height:clamp(180px,17vw,250px)}
+.co{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.co path{fill:none;stroke:var(--co);stroke-width:2;stroke-linecap:round;transition:opacity .3s var(--ease),stroke-width .3s var(--ease)}
+.co .dot{fill:var(--co);r:0;transition:r .3s cubic-bezier(.34,1.56,.64,1)}
+.co .ring{fill:none;stroke:var(--co);stroke-width:1.5;r:0;opacity:0}
+.co .hit{fill:transparent;pointer-events:all;cursor:pointer}
+.look[data-on] .co path{opacity:.22}
+.look[data-on] .co path.on{opacity:1;stroke-width:3}
+.look[data-on] .co .dot.on{r:5px}
+.look[data-on] .co .ring.on{animation:co-ring 1.4s var(--ease) infinite}
+.look[data-on] .details li{opacity:.4}
+.look[data-on] .details li.on{opacity:1}
+@keyframes co-ring{0%{r:5px;opacity:.9}100%{r:18px;opacity:0}}
+.js .co path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.22,.61,.36,1) var(--dl,0s),opacity .3s var(--ease),stroke-width .3s var(--ease)}
+.js .in .co path{stroke-dashoffset:0}
+@media (max-width:767px){
+  .obj .look figure{display:block}
+  .look.co-side{grid-template-columns:fit-content(var(--fw,54%)) minmax(0,1fr);column-gap:28px}
+  .look.co-side figure img{max-height:380px;width:auto;max-width:100%}
+  .look.co-stack .details{column-gap:12px}
+  .scripts-grid .look figure{height:auto;max-height:300px}
+  .scripts-grid .look.co-stack figure img{max-height:300px}
+}
+@media (prefers-reduced-motion:reduce){.js .co path{stroke-dashoffset:0;transition:none}.look[data-on] .co .ring.on{animation:none}}
