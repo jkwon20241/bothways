@@ -16,7 +16,7 @@
   --sec:clamp(64px,6.7vw,96px);
   --nav:clamp(59px,5.97vw,86px);
   --ease:cubic-bezier(.44,0,.56,1);
-  --blend:clamp(16px,1.6vw,24px);
+  --blend:clamp(28px,2.8vw,40px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
@@ -40,10 +40,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .half,.objects-head,.scripts,.visit,.room-wrap{position:relative}
 .half>*:not(.blend):not(.zbg),.objects-head>*:not(.blend):not(.zbg),.scripts>*:not(.blend):not(.zbg),.visit>*:not(.blend){position:relative;z-index:2}
 
-/* soft colour change between blocks: starts at the edge in the colour above, then eases out */
+/* soft colour change between blocks: solid gradient from the colour above into this block, evenly spaced in OKLab and eased at both ends */
 .blend{display:none;position:absolute;top:0;height:var(--blend);z-index:1;pointer-events:none;left:0;width:100%}
-.blend.from-red{background:linear-gradient(to bottom,rgba(224,55,44,1) 0%,rgba(224,55,44,0.985) 8%,rgba(224,55,44,0.94) 16%,rgba(224,55,44,0.86) 24%,rgba(224,55,44,0.75) 32%,rgba(224,55,44,0.62) 40%,rgba(224,55,44,0.49) 48%,rgba(224,55,44,0.36) 56%,rgba(224,55,44,0.25) 64%,rgba(224,55,44,0.155) 72%,rgba(224,55,44,0.085) 80%,rgba(224,55,44,0.035) 88%,rgba(224,55,44,0.01) 94%,rgba(224,55,44,0) 100%)}
-.blend.from-cream{background:linear-gradient(to bottom,rgba(247,240,225,1) 0%,rgba(247,240,225,0.985) 8%,rgba(247,240,225,0.94) 16%,rgba(247,240,225,0.86) 24%,rgba(247,240,225,0.75) 32%,rgba(247,240,225,0.62) 40%,rgba(247,240,225,0.49) 48%,rgba(247,240,225,0.36) 56%,rgba(247,240,225,0.25) 64%,rgba(247,240,225,0.155) 72%,rgba(247,240,225,0.085) 80%,rgba(247,240,225,0.035) 88%,rgba(247,240,225,0.01) 94%,rgba(247,240,225,0) 100%)}
+.blend.from-red{background:linear-gradient(to bottom,#e0372c 0.0%,#e0382d 8.3%,#e24134 16.7%,#e55141 25.0%,#ea6755 33.3%,#ef816d 41.7%,#f49c88 50.0%,#f7b6a3 58.3%,#f8cdbb 66.7%,#f8dfce 75.0%,#f7eadb 83.3%,#f7efe0 91.7%,#f7f0e1 100.0%)}
+.blend.from-cream{background:linear-gradient(to bottom,#f7f0e1 0.0%,#f7efe0 8.3%,#f7eadb 16.7%,#f8dfce 25.0%,#f8cdbb 33.3%,#f7b6a3 41.7%,#f49c88 50.0%,#ef816d 58.3%,#ea6755 66.7%,#e55141 75.0%,#e24134 83.3%,#e0382d 91.7%,#e0372c 100.0%)}
 /* faded kernels thin out toward block edges, so they never stop on a hard line */
 .zbg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%)}
 
