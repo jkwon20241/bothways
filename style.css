@@ -16,7 +16,7 @@
   --sec:clamp(64px,6.7vw,96px);
   --nav:clamp(59px,5.97vw,86px);
   --ease:cubic-bezier(.44,0,.56,1);
-  --blend:clamp(32px,3.2vw,48px);
+  --blend:clamp(16px,1.6vw,24px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
