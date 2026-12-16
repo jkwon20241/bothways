@@ -8,7 +8,7 @@
   document.querySelectorAll('[data-kernels]').forEach(function (box) {
     var k = window.KERNELS && window.KERNELS[box.dataset.kernels];
     if (!k) return;
-    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=4';
+    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=5';
     var motion = box.dataset.motion;
     box.style.setProperty('--ar', (k.w / k.h).toFixed(4));
     var frag = document.createDocumentFragment();
@@ -318,12 +318,13 @@
       window.scrollTo(0, from + (to - from) * e);
       if (p < 1) { going = requestAnimationFrame(step); return; }
       // keep it pinned for a moment while late images settle
-      if (Math.abs(window.scrollY - to) > 1 || settle++ < 20) going = requestAnimationFrame(step);
+      if (settle++ < 30 && (settle < 12 || Math.abs(window.scrollY - to) > 1)) going = requestAnimationFrame(step);
     }
     going = requestAnimationFrame(step);
-    var stop = function () { cancelAnimationFrame(going); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); };
+    var stop = function () { cancelAnimationFrame(going); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); };
     window.addEventListener('wheel', stop, { passive: true });
     window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', stop);
   }
   // Links to an object group show it again if it was filtered out.
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {

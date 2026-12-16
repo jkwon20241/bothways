@@ -47,8 +47,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* menu links land with the whole fade tucked under the menu bar, so a section never opens on half a fade */
 [id]{scroll-margin-top:calc(var(--blend)/-2)}
 /* faded kernels thin out toward block edges, so they never stop on a hard line */
-.zbg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%)}
+/* faded kernels dissolve at every edge, so no grain looks cut off */
+.zbg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--blend),#000 calc(100% - var(--blend)),transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
 
+/* the whole kernel layer fades to 12%, so grains that overlap stay one even tone */
 /* faded kernel clusters, same 12% opacity as the zine */
 .cluster{position:absolute;left:var(--x);top:var(--y);width:var(--w);max-width:none;opacity:.12;transform:rotate(var(--r));pointer-events:none;z-index:0;transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
 .js .cluster:not(.in){opacity:0;transform:rotate(var(--r)) translateY(24px)}
@@ -102,11 +104,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 
 /* kernel artworks made of single grains */
-.kernels{position:relative;aspect-ratio:var(--ar,1.745)}
+.kernels{position:relative;aspect-ratio:var(--ar,1.745);opacity:.12}
 .kernels i{position:absolute;display:block;background-repeat:no-repeat;will-change:transform,opacity}
-.wave i,.arrow-art i{opacity:.12}
+.wave i,.arrow-art i{opacity:1}
 .js .kernels i{opacity:0}
-.js .kernels.in i{opacity:.12;transform:none!important;transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s)}
+.js .kernels.in i{opacity:1;transform:none!important;transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s)}
 
 /* statement */
 .statement .h{margin-bottom:clamp(24px,2.78vw,40px)}
@@ -274,7 +276,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal,.js .reveal .kb,.js .cluster:not(.in),.js .kernels i{opacity:revert;transform:none!important;transition:none!important}
-  .js .kernels i{opacity:.12}
+  .js .kernels i{opacity:1}
   .js .cluster{opacity:.12}
 }
 
@@ -308,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hc-red{--cx:55%;--cy:45%;--w:80%}
   .hc-cream{--cx:58%;--cy:24%;--w:62%}
 }
-.cover i{opacity:.12}
+.cover i{opacity:1}
 .js .kernels.cover.in i,.js .kernels.wave.in i{transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s),translate .9s cubic-bezier(.22,.61,.36,1),rotate .9s cubic-bezier(.22,.61,.36,1)}
 .hero{cursor:default}
 
