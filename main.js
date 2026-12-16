@@ -8,7 +8,7 @@
   document.querySelectorAll('[data-kernels]').forEach(function (box) {
     var k = window.KERNELS && window.KERNELS[box.dataset.kernels];
     if (!k) return;
-    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=3';
+    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=4';
     var motion = box.dataset.motion;
     box.style.setProperty('--ar', (k.w / k.h).toFixed(4));
     var frag = document.createDocumentFragment();
@@ -50,6 +50,28 @@
     box.appendChild(frag);
   });
 
+
+  // Every grain on the site is drawn at one size: each kernel layer is scaled so its grains
+  // come out GRAIN px long, whatever the screen.
+  var GRAIN = 36;
+  var BG_GL = { 'page2.png': 63.5, 'page5.png': 86.3, 'page6.png': 56.5, 'page11.png': 70.3, 'spread12-13.png': 58.4 };
+  function sizeGrains() {
+    document.querySelectorAll('[data-kernels]').forEach(function (box) {
+      var k = window.KERNELS[box.dataset.kernels];
+      if (!k || !k.gl || !box.offsetWidth) return;
+      box.style.scale = (GRAIN / (box.offsetWidth / k.w * k.gl)).toFixed(3);
+    });
+    document.querySelectorAll('img.zbg').forEach(function (im) {
+      var gl = BG_GL[(im.getAttribute('src') || '').split('/').pop()];
+      if (!gl || !im.naturalWidth || !im.offsetWidth) return;
+      var r = Math.max(im.offsetWidth / im.naturalWidth, im.offsetHeight / im.naturalHeight);
+      im.style.scale = (GRAIN / (r * gl)).toFixed(3);
+    });
+  }
+  sizeGrains();
+  window.addEventListener('resize', sizeGrains);
+  window.addEventListener('load', sizeGrains);
+  document.querySelectorAll('img.zbg').forEach(function (im) { im.addEventListener('load', sizeGrains); });
 
   // The zine's cover band: each grain sits where it sits on the zine cover and pours in.
   var band = document.querySelector('.band');
