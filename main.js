@@ -8,7 +8,7 @@
   document.querySelectorAll('[data-kernels]').forEach(function (box) {
     var k = window.KERNELS && window.KERNELS[box.dataset.kernels];
     if (!k) return;
-    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=2';
+    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=3';
     var motion = box.dataset.motion;
     box.style.setProperty('--ar', (k.w / k.h).toFixed(4));
     var frag = document.createDocumentFragment();
