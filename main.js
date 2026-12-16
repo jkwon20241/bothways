@@ -276,6 +276,7 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href').slice(1);
+      if (id === 'top') id = '';
       var target = id ? document.getElementById(id) : document.body;
       if (target && target.classList.contains('is-hidden')) {
         chips[0].click();
