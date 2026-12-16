@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* objects header */
 .objects-head{padding:clamp(48px,8.3vw,120px) var(--pad) var(--sec)}
 .wave{--ar:3.6;width:min(1865px,130%);margin-bottom:clamp(16px,2.2vw,32px)}
-.objects-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.objects-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:calc(clamp(40px,5vw,72px)*-1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 
 /* objects */
