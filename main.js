@@ -164,6 +164,8 @@
   // Callout lines: each runs from a spot on the object to its lettered kernel, like the zine.
   var ANCHORS = {"postcard167": {"a": [0.72, 0.071], "b": [0.668, 0.269], "c": [0.801, 0.905]}, "mayo-packaging": {"a": [0.827, 0.511], "b": [0.623, 0.691], "c": [0.743, 0.847]}, "botan-rice-candy-box": {"a": [0.505, 0.22], "b": [0.612, 0.476], "c": [0.635, 0.706], "d": [0.38, 0.74], "e": [0.657, 0.963]}, "ricekrispies009": {"a": [0.727, 0.354], "b": [0.326, 0.803], "c": [0.757, 0.894]}, "tiger-balm-advertisement": {"a": [0.621, 0.245], "b": [0.645, 0.648], "c": [0.659, 0.831], "d": [0.898, 0.659]}, "kelloggs023": {"a": [0.809, 0.066], "b": [0.5, 0.387]}, "white-rabbit-candy-wrapper": {"a": [0.362, 0.923], "b": [0.617, 0.625], "c": [0.527, 0.807]}, "sugar-packet": {"a": [0.294, 0.618], "b": [0.726, 0.525]}, "bubble-gum-packaging": {"a": [0.429, 0.695], "b": [0.771, 0.266], "c": [0.523, 0.947]}};
   var SVG = 'http://www.w3.org/2000/svg';
+  // Zine lines are 2pt; each object's width in the zine (pt), so the web line scales with the image.
+  var ZW = {"postcard167":166.8,"mayo-packaging":116.5,"botan-rice-candy-box":181.6,"ricekrispies009":155.6,"tiger-balm-advertisement":225.5,"kelloggs023":162.5,"white-rabbit-candy-wrapper":122.8,"sugar-packet":121.5,"bubble-gum-packaging":166};
   // Highlighting is for a pointer on a wide screen; on mobile the lines only draw in as you scroll.
   var canPoint = window.matchMedia('(min-width:768px) and (hover:hover)');
   document.querySelectorAll('.look').forEach(function (look) {
@@ -216,6 +218,7 @@
       items.forEach(function (li) { li.style.marginTop = ''; });
       var L = look.getBoundingClientRect(), I = img.getBoundingClientRect();
       if (!I.width) return;
+      look.style.setProperty('--sw', Math.max(1.5, Math.min(5, 2 * I.width / (ZW[key] || 160))).toFixed(2) + 'px');
       var pts = parts.map(function (o) {
         var a = map[o.letter] || [0.5, 0.5];
         return [I.left - L.left + a[0] * I.width, I.top - L.top + a[1] * I.height];
