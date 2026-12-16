@@ -329,7 +329,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scripts-grid .look.co-stack figure img{width:auto;max-width:100%;max-height:100%}
 .scripts-grid .look.co-side figure img{max-height:clamp(180px,17vw,250px)}
 .co{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
-.co path{fill:none;stroke:var(--co);stroke-width:var(--sw,2px);stroke-linecap:round;transition:opacity .3s var(--ease),stroke-width .3s var(--ease)}
+.co path{fill:none;stroke:var(--co);stroke-width:var(--sw,2px);stroke-linecap:butt;transition:opacity .3s var(--ease),stroke-width .3s var(--ease)}
 .co .dot{fill:var(--co);r:0;transition:r .3s cubic-bezier(.34,1.56,.64,1)}
 .co .ring{fill:none;stroke:var(--co);stroke-width:1.5;r:0;opacity:0}
 .co .hit{fill:transparent;pointer-events:all;cursor:pointer}
