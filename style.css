@@ -182,8 +182,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .table{border:1px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;min-height:clamp(320px,29.7vw,427px)}
 .table .label{color:var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .entrance{position:absolute;left:50%;bottom:calc(clamp(56px,6.7vw,96px)*-1 + 8px);display:flex;align-items:flex-end;gap:clamp(24px,5.4vw,78px);transform:translateX(-2px)}
-.entrance .arrow{width:4px;height:clamp(44px,4vw,58px);background:var(--ink);position:relative}
-.entrance .arrow::before{content:"";position:absolute;left:-9px;top:-14px;border:11px solid transparent;border-bottom:16px solid var(--ink);border-top:0}
+.entrance .arrow{width:4px;height:16px;position:relative;align-self:flex-start}
+.entrance .arrow::before{content:"";position:absolute;left:-9px;top:0;border:11px solid transparent;border-bottom:16px solid var(--ink);border-top:0}
 .entrance .label{color:var(--ink);white-space:nowrap;margin-bottom:8px}
 
 /* visit */
@@ -264,7 +264,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .table{min-height:280px}
   .table .label{font-size:9px}
   .entrance{bottom:-56px;gap:16px}
-  .entrance .arrow{height:40px}
   .visit-top{flex-direction:column;gap:32px}
   .visit-l{flex:none}
   .visit-info{flex-direction:column;gap:24px}
