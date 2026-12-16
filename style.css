@@ -353,3 +353,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .scripts-grid .look.co-stack figure img{max-height:300px}
 }
 @media (prefers-reduced-motion:reduce){.js .co path{stroke-dashoffset:0;transition:none}.look[data-on] .co .ring.on{animation:none}}
+
+/* line breaks that apply on mobile only */
+.nowrap{white-space:nowrap}
+.mbr{display:none}
+@media (max-width:767px){.mbr{display:inline}}
+p,li,.t,.small,.body{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
