@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* hero */
 .hero{min-height:clamp(560px,57vw,820px)}
-.hero .half{display:flex;align-items:flex-end;padding-bottom:clamp(40px,4.7vw,68px)}
+.hero .half{display:flex;align-items:flex-end;padding-bottom:clamp(88px,9.4vw,136px)}
 .hero .lockup{width:min(601px,100%)}
 .intro .h{margin-bottom:clamp(16px,1.67vw,24px)}
 .intro .small{margin-bottom:clamp(20px,1.67vw,24px)}
@@ -372,7 +372,9 @@ h1,h2,h3{text-wrap:balance}
 /* the exhibition section fills the screen under the menu, so jumping to it shows no blank cream under the red half */
 @media (min-width:768px){
   .about,.objects-head,.map{min-height:calc(100vh - var(--nav) + var(--blend))}
-  .visit{min-height:calc(100vh - var(--nav) + var(--blend)/2);display:flex;flex-direction:column}
-  .visit-bottom{margin-top:auto}
   .objects-head{display:flex;flex-direction:column;justify-content:flex-end}
 }
+
+/* the footer always fills the screen, so Visit / Plan your visit land at its very top on any screen */
+.visit{min-height:calc(100svh - var(--nav) + var(--blend)/2);display:flex;flex-direction:column}
+.visit-bottom{margin-top:auto}

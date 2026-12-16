@@ -272,6 +272,37 @@
       groups.forEach(function (g) { if (!g.classList.contains('is-hidden')) g.querySelectorAll('.reveal,.zbg').forEach(function (el) { el.classList.add('in'); }); });
     });
   });
+  // Scroll to the exact start of a section. Images and callouts below can still be loading and
+  // change the page height on the way, so the scroll re-aims at the section every frame.
+  function sectionTop(el) {
+    if (!el) return 0;
+    var root = getComputedStyle(document.documentElement);
+    var pad = parseFloat(root.scrollPaddingTop) || 0;
+    var margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - pad - margin;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(Math.round(y), max));
+  }
+  var going = 0;
+  function goTo(el) {
+    cancelAnimationFrame(going);
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (reduce) { window.scrollTo(0, sectionTop(el)); return; }
+    var from = window.scrollY, t0 = performance.now(), dur = 850, settle = 0;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      var to = sectionTop(el);
+      window.scrollTo(0, from + (to - from) * e);
+      if (p < 1) { going = requestAnimationFrame(step); return; }
+      // keep it pinned for a moment while late images settle
+      if (Math.abs(window.scrollY - to) > 1 || settle++ < 20) going = requestAnimationFrame(step);
+    }
+    going = requestAnimationFrame(step);
+    var stop = function () { cancelAnimationFrame(going); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+  }
   // Links to an object group show it again if it was filtered out.
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -284,8 +315,7 @@
       // scroll there without adding #section to the address bar
       if (target) {
         e.preventDefault();
-        if (id) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        goTo(id ? target : null);
         if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       }
       nav.classList.remove('open');
