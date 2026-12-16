@@ -367,3 +367,6 @@ h1,h2,h3{text-wrap:balance}
   body[data-filter="scripts"] #scripts>.blend.dL{display:none}
   body[data-filter="children"] #map .blend.dF,body[data-filter="rice"] #map .blend.dF,body[data-filter="tigers"] #map .blend.dF{display:none}
 }
+
+/* the exhibition section fills the screen under the menu, so jumping to it shows no blank cream under the red half */
+@media (min-width:768px){.about{min-height:calc(100vh - var(--nav) + var(--blend))}}
