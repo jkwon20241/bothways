@@ -262,6 +262,7 @@
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       var f = chip.dataset.filter;
+      document.body.dataset.filter = f;
       chips.forEach(function (c) { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
       groups.forEach(function (g) { g.classList.toggle('is-hidden', f !== 'all' && g.dataset.pair !== f); });
       groups.forEach(function (g) { if (!g.classList.contains('is-hidden')) g.querySelectorAll('.reveal,.zbg').forEach(function (el) { el.classList.add('in'); }); });

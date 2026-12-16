@@ -360,3 +360,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:767px){.mbr{display:inline}}
 p,li,.t,.small,.body{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
+
+/* colour edges follow the object filter: a pair shown alone sits right under the cream objects header */
+.blend.only-first{display:none}
+@media (min-width:768px){
+  body[data-filter="rice"] #rice .blend.only-first,body[data-filter="tigers"] #tigers .blend.only-first{display:block}
+  body[data-filter="scripts"] #scripts>.blend.dL{display:none}
+  body[data-filter="children"] #map .blend.dF,body[data-filter="rice"] #map .blend.dF,body[data-filter="tigers"] #map .blend.dF{display:none}
+}
