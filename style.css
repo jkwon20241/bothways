@@ -309,7 +309,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hc-cream{--cx:58%;--cy:24%;--w:62%}
 }
 .cover i{opacity:.12}
-.js .kernels.cover.in i{transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s),translate .9s cubic-bezier(.22,.61,.36,1),rotate .9s cubic-bezier(.22,.61,.36,1)}
+.js .kernels.cover.in i,.js .kernels.wave.in i{transition:opacity var(--d,1.6s) var(--ease) var(--delay,0s),transform var(--d,1.6s) cubic-bezier(.22,.61,.36,1) var(--delay,0s),translate .9s cubic-bezier(.22,.61,.36,1),rotate .9s cubic-bezier(.22,.61,.36,1)}
 .hero{cursor:default}
 
 /* callout lines: from a spot on the object to its lettered kernel, as in the zine */

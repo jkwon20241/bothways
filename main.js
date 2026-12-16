@@ -8,7 +8,7 @@
   document.querySelectorAll('[data-kernels]').forEach(function (box) {
     var k = window.KERNELS && window.KERNELS[box.dataset.kernels];
     if (!k) return;
-    var src = 'img/' + box.dataset.kernels + '-atlas.png';
+    var src = 'img/' + box.dataset.kernels + '-atlas.png?v=2';
     var motion = box.dataset.motion;
     box.style.setProperty('--ar', (k.w / k.h).toFixed(4));
     var frag = document.createDocumentFragment();
@@ -93,8 +93,9 @@
   }
 
   // Cover grains drift away from the cursor (or a finger) and settle back.
-  if (!reduce) document.querySelectorAll('.kernels.cover').forEach(function (box) {
-    var hero = box.closest('.hero');
+  var hoverable = window.matchMedia('(min-width:768px) and (hover:hover)').matches;
+  if (!reduce) document.querySelectorAll('.kernels.cover' + (hoverable ? ', .kernels.wave' : '')).forEach(function (box) {
+    var hero = box.closest('.hero, .objects-head');
     var grains = Array.prototype.slice.call(box.children);
     var centers = null, ready = false;
     setTimeout(function () { ready = true; }, 3800);
@@ -273,11 +274,18 @@
   });
   // Links to an object group show it again if it was filtered out.
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function () {
+    a.addEventListener('click', function (e) {
       var id = a.getAttribute('href').slice(1);
-      var target = id && document.getElementById(id);
+      var target = id ? document.getElementById(id) : document.body;
       if (target && target.classList.contains('is-hidden')) {
         chips[0].click();
+      }
+      // scroll there without adding #section to the address bar
+      if (target) {
+        e.preventDefault();
+        if (id) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       }
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
@@ -291,4 +299,6 @@
     var open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  // An old link with #section still lands there, then the address bar is tidied.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 })();
